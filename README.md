@@ -6,11 +6,10 @@ I'm **Gerald Matthew F. Remegio**, an Information Technology student and softwar
 
 ### Featured E-Portfolio
 
-- **Live Portfolio:** [View E-Portfolio](https://matthewremegio3-svg.github.io/matthewremegio3-svg/)
-- **Source Code:** [eportfolio-repo](https://github.com/matthewremegio3-svg/matthewremegio3-svg/)
+- **Live Portfolio:** [View E-Portfolio](https://portfoliome-ecru.vercel.app/)
+- **Source Code:** [eportfolio-repo](https://github.com/matthewremegio3-svg/matthewremegio3-svg)
 
-[![Screenshot (206).png](https://github-readme-stats.vercel.app/api/pin/?username=matthewremegio3-svg&repo=matthewremegio3-svg&theme=default)](https://github.com/matthewremegio3-svg/matthewremegio-svg)
-![App dashboard screenshot](Screenshot (206).png)
+[![Portfolio preview](Screenshot (206).png)](https://portfoliome-ecru.vercel.app/)
 ---
 
 ### Tech Stack & Tools
