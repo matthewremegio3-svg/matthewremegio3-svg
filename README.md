@@ -9,7 +9,7 @@ I'm **Gerald Matthew F. Remegio**, an Information Technology student and softwar
 - **Live Portfolio:** [View E-Portfolio](https://matthewremegio3-svg.github.io/matthewremegio3-svg/)
 - **Source Code:** [eportfolio-repo](https://github.com/matthewremegio3-svg/matthewremegio3-svg/)
 
-[![E-Portfolio Pin Card](https://github-readme-stats.vercel.app/api/pin/?username=matthewremegio3-svg&repo=YOUR-PORTFOLIO-REPO&theme=default)](https://github.com/matthewremegio3-svg/YOUR-PORTFOLIO-REPO)
+[![Screenshot (206).png](https://github-readme-stats.vercel.app/api/pin/?username=matthewremegio3-svg&repo=matthewremegio3-svg&theme=default)](https://github.com/matthewremegio3-svg/matthewremegio-svg)
 
 ---
 
