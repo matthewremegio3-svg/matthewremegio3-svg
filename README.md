@@ -10,7 +10,7 @@ I'm **Gerald Matthew F. Remegio**, an Information Technology student and softwar
 - **Source Code:** [eportfolio-repo](https://github.com/matthewremegio3-svg/matthewremegio3-svg/)
 
 [![Screenshot (206).png](https://github-readme-stats.vercel.app/api/pin/?username=matthewremegio3-svg&repo=matthewremegio3-svg&theme=default)](https://github.com/matthewremegio3-svg/matthewremegio-svg)
-
+![App dashboard screenshot](Screenshot (206).png)
 ---
 
 ### Tech Stack & Tools
