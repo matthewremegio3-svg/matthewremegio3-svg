@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" class="scroll-smooth">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,7 +14,8 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'system-ui', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace']
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                        script: ['"Caveat"', 'cursive']
                     },
                     colors: {
                         brand: {
@@ -33,20 +34,20 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Lucide Icons CDN -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
         :root {
-            --bg-page: #05070e;
-            --bg-card: rgba(13, 17, 30, 0.72);
+            --bg-page: #060913;
+            --bg-card: rgba(13, 18, 32, 0.72);
             --bg-card-border: rgba(255, 255, 255, 0.08);
             --bg-card-hover-border: rgba(56, 189, 248, 0.35);
             --text-heading: #f8fafc;
             --text-body: #94a3b8;
-            --nav-bg: rgba(5, 7, 14, 0.85);
+            --nav-bg: rgba(6, 9, 19, 0.82);
             --grid-color: rgba(255, 255, 255, 0.025);
             --spotlight-color: rgba(56, 189, 248, 0.09);
         }
@@ -71,14 +72,15 @@
             transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        /* Subtle Matrix Grid Backing */
+        /* Subtle Ambient Radial & Grid Backing */
         .grid-backdrop {
             background-image: 
-                radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.08), transparent 30%),
-                radial-gradient(circle at 90% 80%, rgba(99, 102, 241, 0.08), transparent 30%),
+                radial-gradient(circle at 72% 22%, rgba(14, 165, 233, 0.14), transparent 38%),
+                radial-gradient(circle at 18% 15%, rgba(56, 189, 248, 0.07), transparent 35%),
+                radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.08), transparent 35%),
                 linear-gradient(var(--grid-color) 1px, transparent 1px),
                 linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
-            background-size: auto, auto, 36px 36px, 36px 36px;
+            background-size: auto, auto, auto, 38px 38px, 38px 38px;
         }
 
         /* Glass Bento Cards */
@@ -94,12 +96,12 @@
 
         .bento-card:hover {
             border-color: var(--bg-card-hover-border);
-            box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.35);
         }
 
         /* Gradient Glow Accent */
         .glow-accent {
-            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+            background: linear-gradient(135deg, #38bdf8 0%, #60a5fa 50%, #818cf8 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -125,26 +127,57 @@
             opacity: 1;
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.1);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(148, 163, 184, 0.25);
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(56, 189, 248, 0.5);
+        /* Lanyard Pendulum & 3D Card Styling */
+        @keyframes lanyardSway {
+            0%, 100% { transform: rotate(-1.8deg); }
+            50% { transform: rotate(1.8deg); }
         }
 
-        /* Custom Modal Backdrop Blur */
-        .modal-overlay {
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+        .lanyard-rig {
+            transform-origin: top center;
+            animation: lanyardSway 6s ease-in-out infinite;
+            transition: transform 0.15s ease-out;
         }
+
+        .lanyard-rig:hover {
+            animation-play-state: paused;
+        }
+
+        .lanyard-strap {
+            background: repeating-linear-gradient(
+                -45deg,
+                #0f172a,
+                #0f172a 6px,
+                #1e293b 6px,
+                #1e293b 12px
+            );
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+        }
+
+        .id-badge-card {
+            background: linear-gradient(160deg, #0c2d3e 0%, #091e2c 45%, #06121e 100%);
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.75),
+                0 0 35px rgba(14, 165, 233, 0.18),
+                inset 0 1px 1px rgba(255, 255, 255, 0.25);
+            transform-style: preserve-3d;
+            transition: transform 0.12s ease-out, box-shadow 0.3s ease;
+        }
+
+        .id-badge-glare {
+            background: radial-gradient(
+                circle at var(--glare-x, 50%) var(--glare-y, 30%),
+                rgba(255, 255, 255, 0.22) 0%,
+                rgba(56, 189, 248, 0.08) 35%,
+                transparent 70%
+            );
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.1); }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.5); }
     </style>
 </head>
 
@@ -156,27 +189,27 @@
     <header class="fixed top-0 inset-x-0 h-20 z-50 transition-all duration-300" style="background: var(--nav-bg); backdrop-filter: blur(16px); border-bottom: 1px solid var(--bg-card-border);">
         <div class="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
             <a href="#hero" class="group flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center font-mono font-bold text-white shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-mono font-bold text-white shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
                     G
                 </div>
                 <div class="flex flex-col">
-                    <span class="font-mono text-sm font-bold tracking-wider text-[var(--text-heading)]">GERALD<span class="text-cyan-400">.DEV</span></span>
+                    <span class="font-mono text-sm font-bold tracking-wider text-[var(--text-heading)]">Gerald<span class="text-cyan-400">.dev</span></span>
                     <span class="text-[10px] text-gray-500 font-mono">FULL-STACK DEVELOPER</span>
                 </div>
             </a>
 
             <!-- Nav Links (Desktop) -->
             <nav class="hidden md:flex items-center gap-8 font-mono text-xs tracking-wider uppercase text-gray-400">
-                <a href="#about" class="hover:text-cyan-400 transition-colors">Overview</a>
-                <a href="#projects" class="hover:text-cyan-400 transition-colors">Systems</a>
-                <a href="#stack" class="hover:text-cyan-400 transition-colors">Tech Stack</a>
+                <a href="#about" class="hover:text-cyan-400 transition-colors">About</a>
+                <a href="#projects" class="hover:text-cyan-400 transition-colors">Projects</a>
+                <a href="#stack" class="hover:text-cyan-400 transition-colors">Stack</a>
                 <a href="#terminal" class="hover:text-cyan-400 transition-colors">CLI</a>
                 <a href="#contact" class="hover:text-cyan-400 transition-colors">Contact</a>
             </nav>
 
             <!-- Quick Actions & Mobile Hamburger -->
             <div class="flex items-center gap-2 sm:gap-3">
-                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-semibold text-white bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 shadow-md shadow-cyan-500/10 hover:shadow-cyan-500/25 transition-all">
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-semibold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-md shadow-cyan-500/15 hover:shadow-cyan-500/30 transition-all">
                     <span>Get in Touch</span>
                     <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </a>
@@ -198,11 +231,11 @@
         <div id="mobileDrawer" class="fixed inset-x-0 top-20 bg-[var(--nav-bg)] border-b border-[var(--bg-card-border)] backdrop-blur-2xl px-6 py-6 transition-all duration-300 transform -translate-y-[150%] opacity-0 md:hidden pointer-events-none">
             <nav class="flex flex-col gap-4 font-mono text-sm tracking-wider uppercase text-gray-300">
                 <a href="#about" class="mobile-nav-link py-2 flex items-center justify-between border-b border-[var(--bg-card-border)]">
-                    <span>Overview</span>
+                    <span>About</span>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400"></i>
                 </a>
                 <a href="#projects" class="mobile-nav-link py-2 flex items-center justify-between border-b border-[var(--bg-card-border)]">
-                    <span>Systems</span>
+                    <span>Projects</span>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400"></i>
                 </a>
                 <a href="#stack" class="mobile-nav-link py-2 flex items-center justify-between border-b border-[var(--bg-card-border)]">
@@ -217,100 +250,151 @@
                     <span>Contact</span>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400"></i>
                 </a>
-                <a href="#contact" class="mt-2 w-full py-3 rounded-xl text-center text-xs font-mono font-semibold text-white bg-gradient-to-r from-cyan-500 to-indigo-600 shadow-md">
-                    Initiate Discussion
-                </a>
             </nav>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-24 space-y-20 sm:space-y-28">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-24 space-y-24 sm:space-y-32">
 
-        <!-- HERO SECTION: BENTO HERO -->
-        <section id="hero" class="pt-4 sm:pt-6">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
-                <!-- Main Intro Card (8 Cols) -->
-                <div class="bento-card spotlight-card lg:col-span-8 p-6 sm:p-10 md:p-12 flex flex-col justify-between">
-                    <div>
-                        <!-- Status indicator -->
-                        <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 mb-6 sm:mb-8">
-                            <span class="relative flex h-2 w-2">
-                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                            </span>
-                            <span>Available for Full-Stack Roles & Collaborative Builds</span>
-                        </div>
+        <!-- HERO SECTION WITH INTERACTIVE HANGING LANYARD PASS -->
+        <section id="hero" class="relative min-h-[calc(100vh-5rem)] flex items-center">
+            <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Left Editorial Intro (7 Cols) -->
+                <div class="lg:col-span-7 pt-10 lg:pt-0 space-y-6 sm:space-y-8 z-10">
+                    <!-- Availability Pill -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-mono text-cyan-300 bg-cyan-500/10 border border-cyan-500/25">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
+                        </span>
+                        <span>Available for Full-Stack Roles & Builds</span>
+                    </div>
 
-                        <h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-[var(--text-heading)] leading-[1.1] mb-5 sm:mb-6">
-                            Building resilient, <br class="hidden sm:inline" />
-                            <span class="glow-accent">end-to-end</span> web applications.
+                    <!-- Headline matching reference style -->
+                    <div class="space-y-3">
+                        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-[var(--text-heading)] leading-[1.12]">
+                            Hi, I'm <span class="glow-accent">Gerald Matthew</span><br />
+                            <span class="glow-accent">F. Remegio</span>
                         </h1>
-
-                        <p class="text-sm sm:text-base md:text-lg max-w-2xl leading-relaxed text-[var(--text-body)]">
-                            I am <strong class="text-[var(--text-heading)] font-semibold">Gerald Matthew F. Remegio</strong>, a full-stack web developer focused on building robust relational backends, structured API protocols, and high-performance interactive interfaces.
+                        <p class="font-mono text-sm sm:text-base text-cyan-400/90 font-medium">
+                            Full-Stack Web Developer • Backend Architect & UI Builder
                         </p>
                     </div>
 
-                    <!-- Quick Action Metrics -->
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-8 sm:pt-10 mt-6 sm:mt-8 border-t border-[var(--bg-card-border)]">
+                    <p class="text-sm sm:text-base md:text-lg max-w-xl leading-relaxed text-[var(--text-body)]">
+                        I engineer resilient, end-to-end web applications—combining normalized relational databases, clean REST APIs, and responsive interfaces built for speed and clarity.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
+                        <a href="#projects" class="px-6 py-3 rounded-xl text-xs sm:text-sm font-mono font-semibold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/35 transition-all flex items-center gap-2">
+                            <span>Explore Systems</span>
+                            <i data-lucide="layers" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#terminal" class="px-6 py-3 rounded-xl text-xs sm:text-sm font-mono font-semibold text-[var(--text-heading)] bg-[var(--bg-card)] border border-[var(--bg-card-border)] hover:border-cyan-400/50 transition-all flex items-center gap-2">
+                            <i data-lucide="terminal" class="w-4 h-4 text-cyan-400"></i>
+                            <span>Launch CLI</span>
+                        </a>
+                    </div>
+
+                    <!-- Compact Telemetry Strip -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-[var(--bg-card-border)] max-w-lg">
                         <div>
-                            <div class="font-mono text-xl sm:text-2xl font-bold text-[var(--text-heading)]">Full-Stack</div>
-                            <div class="font-mono text-[11px] sm:text-xs text-gray-500">Development</div>
+                            <div class="font-mono text-base sm:text-lg font-bold text-[var(--text-heading)]">PHP • Node</div>
+                            <div class="font-mono text-[11px] text-gray-500">Backend Core</div>
                         </div>
                         <div>
-                            <div class="font-mono text-xl sm:text-2xl font-bold text-cyan-400">REST & APIs</div>
-                            <div class="font-mono text-[11px] sm:text-xs text-gray-500">Structured Pipelines</div>
+                            <div class="font-mono text-base sm:text-lg font-bold text-cyan-400">MySQL</div>
+                            <div class="font-mono text-[11px] text-gray-500">Schema Design</div>
                         </div>
                         <div>
-                            <div class="font-mono text-xl sm:text-2xl font-bold text-indigo-400">Relational DB</div>
-                            <div class="font-mono text-[11px] sm:text-xs text-gray-500">MySQL & Schema Design</div>
-                        </div>
-                        <div>
-                            <div class="font-mono text-xl sm:text-2xl font-bold text-emerald-400">99.9%</div>
-                            <div class="font-mono text-[11px] sm:text-xs text-gray-500">System Reliability</div>
+                            <div class="font-mono text-base sm:text-lg font-bold text-emerald-400" id="liveTime">UTC+8</div>
+                            <div class="font-mono text-[11px] text-gray-500">Philippines</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Bento Widget: Real-time Developer Telemetry (4 Cols) -->
-                <div class="bento-card lg:col-span-4 p-6 sm:p-8 flex flex-col justify-between space-y-6">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between pb-4 border-b border-[var(--bg-card-border)]">
-                            <span class="font-mono text-xs text-cyan-400 font-semibold tracking-wider uppercase">Live Telemetry</span>
-                            <span class="flex items-center gap-1.5 text-xs font-mono text-gray-400">
-                                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
-                                <span>ONLINE</span>
+                <!-- Right Hanging 3D Lanyard ID Card (5 Cols) -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-start relative -mt-6 lg:-mt-20 select-none">
+                    <!-- Ambient Glow Behind Badge -->
+                    <div class="absolute top-36 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <!-- Pendulum Lanyard Assembly -->
+                    <div id="lanyardRig" class="lanyard-rig flex flex-col items-center cursor-grab active:cursor-grabbing">
+                        
+                        <!-- Lanyard Strap Hanging from Top -->
+                        <div class="w-9 h-36 sm:h-44 lanyard-strap border-x border-white/10 relative flex flex-col items-center justify-around py-3 overflow-hidden">
+                            <span class="font-mono text-[8px] tracking-[0.25em] text-cyan-400/70 uppercase [writing-mode:vertical-rl] rotate-180 font-bold">
+                                GERALD.DEV // ACCESS
                             </span>
                         </div>
 
-                        <!-- Live Metrics -->
-                        <div class="space-y-2.5 sm:space-y-3 font-mono text-xs">
-                            <div class="flex justify-between items-center py-2 px-3 rounded-lg bg-black/10 dark:bg-white/[0.02] border border-[var(--bg-card-border)]">
-                                <span class="text-gray-400">Developer</span>
-                                <span class="text-[var(--text-heading)] font-semibold">Gerald Matthew</span>
+                        <!-- Metallic Swivel Clasp & Buckle -->
+                        <div class="w-11 h-5 rounded-md bg-gradient-to-b from-slate-700 to-slate-900 border border-white/15 shadow-md flex items-center justify-center -mt-1 z-10">
+                            <div class="w-6 h-1.5 rounded-full bg-slate-950 border border-white/10"></div>
+                        </div>
+                        <div class="w-3.5 h-5 bg-gradient-to-b from-slate-400 via-slate-200 to-slate-500 rounded-sm shadow -mt-0.5 z-10"></div>
+                        <div class="w-6 h-3 rounded-t-full border-2 border-slate-300 -mt-1 z-10"></div>
+
+                        <!-- Interactive 3D Developer ID Card -->
+                        <div id="idBadgeCard" class="id-badge-card relative w-[275px] sm:w-[295px] rounded-2xl border border-cyan-400/30 p-4 -mt-1 overflow-hidden">
+                            <!-- Dynamic Mouse Glare Overlay -->
+                            <div id="idBadgeGlare" class="id-badge-glare absolute inset-0 pointer-events-none z-20"></div>
+
+                            <!-- Card Top Punch Slot & Header -->
+                            <div class="flex flex-col items-center mb-3 relative z-10">
+                                <div class="w-12 h-2 rounded-full bg-slate-950/90 border border-white/15 mb-3"></div>
+                                <div class="w-full flex items-center justify-between text-[10px] font-mono text-cyan-300/80 px-1">
+                                    <span class="flex items-center gap-1.5 font-semibold">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                        DEV PASS // 01
+                                    </span>
+                                    <span class="text-white/50">2026</span>
+                                </div>
                             </div>
-                            <div class="flex justify-between items-center py-2 px-3 rounded-lg bg-black/10 dark:bg-white/[0.02] border border-[var(--bg-card-border)]">
-                                <span class="text-gray-400">Timezone</span>
-                                <span class="text-[var(--text-heading)]" id="liveTime">UTC+8</span>
+
+                            <!-- Portrait Frame (Teal/Cyan Studio Backdrop Style) -->
+                            <div class="relative w-full h-56 rounded-xl overflow-hidden border border-cyan-300/20 bg-gradient-to-b from-cyan-600/30 via-teal-800/40 to-slate-950 flex flex-col items-center justify-end group">
+                                <!-- Subtle Decorative Grid Inside Photo Frame -->
+                                <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#38bdf8 1px, transparent 1px); background-size: 12px 12px;"></div>
+                                
+                                <!-- Developer Avatar / Replace src with your own portrait photo -->
+                                <div class="relative z-10 flex flex-col items-center justify-center h-full w-full p-4">
+                                    <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-cyan-400 to-blue-600 p-0.5 shadow-xl shadow-cyan-500/25 mb-2">
+                                        <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center font-mono text-2xl font-bold text-cyan-300">
+                                            GR
+                                        </div>
+                                    </div>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-black/40 border border-white/10 font-mono text-[10px] text-cyan-200">
+                                        @gerald.dev
+                                    </span>
+                                </div>
+
+                                <!-- Signature Overlay at Bottom of Portrait -->
+                                <div class="absolute bottom-2 inset-x-0 text-center z-10 pointer-events-none">
+                                    <span class="font-script text-3xl text-white/90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+                                        Gerald
+                                    </span>
+                                </div>
                             </div>
-                            <div class="flex justify-between items-center py-2 px-3 rounded-lg bg-black/10 dark:bg-white/[0.02] border border-[var(--bg-card-border)]">
-                                <span class="text-gray-400">Response Latency</span>
-                                <span class="text-emerald-400 font-mono font-semibold" id="pingMetric">~24ms</span>
-                            </div>
-                            <div class="flex justify-between items-center py-2 px-3 rounded-lg bg-black/10 dark:bg-white/[0.02] border border-[var(--bg-card-border)]">
-                                <span class="text-gray-400">Primary Ecosystem</span>
-                                <span class="text-cyan-400">PHP • MySQL • React • Node</span>
+
+                            <!-- Card Footer Credentials -->
+                            <div class="mt-3.5 pt-3 border-t border-white/10 flex items-center justify-between relative z-10">
+                                <div>
+                                    <div class="text-xs font-bold text-white tracking-wide">GERALD MATTHEW</div>
+                                    <div class="text-[10px] font-mono text-cyan-400">FULL-STACK DEVELOPER</div>
+                                </div>
+                                <!-- Mini QR / Chip Icon -->
+                                <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-cyan-300">
+                                    <i data-lucide="qr-code" class="w-4 h-4"></i>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- CTA card inside telemetry -->
-                    <div class="p-4 rounded-xl bg-gradient-to-br from-cyan-500/10 via-indigo-500/10 to-transparent border border-cyan-500/20">
-                        <p class="text-xs text-[var(--text-heading)] font-mono font-semibold mb-1.5">Looking for dependable development?</p>
-                        <p class="text-[11px] text-gray-400 mb-3">Clean documentation, schema design, and seamless user interaction built to scale smoothly.</p>
-                        <a href="#contact" class="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-400 hover:text-cyan-300 font-medium">
-                            Initiate Discussion <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-                        </a>
+                        <span class="mt-3 font-mono text-[10px] text-gray-500 tracking-wider uppercase">
+                            Hover or tilt badge
+                        </span>
                     </div>
                 </div>
             </div>
@@ -327,7 +411,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-                <!-- Bento Block 1: The Engine -->
                 <div class="bento-card spotlight-card p-6 sm:p-8 space-y-4">
                     <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
                         <i data-lucide="database" class="w-6 h-6"></i>
@@ -338,7 +421,6 @@
                     </p>
                 </div>
 
-                <!-- Bento Block 2: Frontend & UX -->
                 <div class="bento-card spotlight-card p-6 sm:p-8 space-y-4">
                     <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
                         <i data-lucide="layout" class="w-6 h-6"></i>
@@ -349,7 +431,6 @@
                     </p>
                 </div>
 
-                <!-- Bento Block 3: Code Architecture -->
                 <div class="bento-card spotlight-card p-6 sm:p-8 space-y-4">
                     <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
                         <i data-lucide="cpu" class="w-6 h-6"></i>
@@ -384,8 +465,7 @@
                     <span class="w-2.5 h-2.5 rounded-sm bg-cyan-400"></span>
                     <h2 class="font-mono text-xs uppercase tracking-widest text-cyan-400 font-bold">Technology Matrix</h2>
                 </div>
-                <!-- Filters -->
-                <div class="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 scrollbar-none" id="techFilters">
+                <div class="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0" id="techFilters">
                     <button class="tech-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-medium border border-cyan-500/40 bg-cyan-500/10 text-cyan-400" data-filter="all">All</button>
                     <button class="tech-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-medium border border-transparent text-gray-400 hover:text-[var(--text-heading)]" data-filter="languages">Languages</button>
                     <button class="tech-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-medium border border-transparent text-gray-400 hover:text-[var(--text-heading)]" data-filter="backend">Backend & DB</button>
@@ -394,13 +474,12 @@
                 </div>
             </div>
 
-            <!-- Tech Badges Container -->
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4" id="techBoard">
                 <!-- Rendered dynamically -->
             </div>
         </section>
 
-        <!-- INTERACTIVE DEVELOPER CLI TERMINAL (MOBILE TOUCH ENHANCED) -->
+        <!-- INTERACTIVE DEVELOPER CLI TERMINAL -->
         <section id="terminal" class="space-y-6 sm:space-y-8">
             <div class="flex items-center justify-between border-b border-[var(--bg-card-border)] pb-4">
                 <div class="flex items-center gap-3">
@@ -417,12 +496,12 @@
                         <span class="w-3 h-3 rounded-full bg-rose-500/80 inline-block"></span>
                         <span class="w-3 h-3 rounded-full bg-amber-500/80 inline-block"></span>
                         <span class="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
-                        <span class="ml-2 sm:ml-3 text-[11px] sm:text-xs text-gray-400 truncate">gerald@remegio-macbook: ~</span>
+                        <span class="ml-2 sm:ml-3 text-[11px] sm:text-xs text-gray-400 truncate">gerald@remegio-dev: ~</span>
                     </div>
                     <span class="text-[11px] text-gray-500 hidden sm:inline">Type <code class="text-cyan-400">help</code> for commands</span>
                 </div>
 
-                <!-- Touch Quick-Action Chips for Mobile -->
+                <!-- Touch Quick-Action Chips -->
                 <div class="px-4 py-2 bg-black/20 border-b border-white/5 flex items-center gap-2 overflow-x-auto text-[11px]">
                     <span class="text-gray-500 shrink-0">Quick Tap:</span>
                     <button type="button" class="quick-cmd px-2.5 py-1 rounded-md bg-white/5 hover:bg-cyan-500/20 text-cyan-400 border border-white/10 shrink-0" data-cmd="skills">skills</button>
@@ -444,7 +523,7 @@
                     <span class="text-emerald-400 font-bold text-sm">➜</span>
                     <span class="text-cyan-400 font-bold text-xs hidden sm:inline">portfolio</span>
                     <span class="text-gray-500 text-xs font-mono hidden sm:inline">git:(main)</span>
-                    <input type="text" id="terminalInput" class="flex-1 bg-transparent text-[var(--text-heading)] outline-none text-xs font-mono placeholder:text-gray-600" placeholder="Type a command (e.g. 'help')..." autocomplete="off" />
+                    <input type="text" id="terminalInput" class="flex-1 bg-transparent text-slate-100 outline-none text-xs font-mono placeholder:text-gray-600" placeholder="Type a command (e.g. 'help')..." autocomplete="off" />
                     <button type="submit" class="px-3 py-1 rounded-md bg-cyan-500/20 text-cyan-400 hover:bg-cyan-500/30 text-xs font-mono sm:hidden">Run</button>
                 </form>
             </div>
@@ -502,41 +581,34 @@
                                 <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
                                 <span class="truncate">LinkedIn</span>
                             </a>
-                            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-2 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--bg-card-border)] hover:border-sky-400 text-gray-300 hover:text-sky-400 flex items-center justify-center gap-1.5 transition-all">
-                                <i data-lucide="twitter" class="w-3.5 h-3.5"></i>
-                                <span class="truncate">Twitter</span>
+                            <a href="mailto:matthewremegio3@gmail.com" class="min-h-[44px] px-2 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--bg-card-border)] hover:border-emerald-400 text-gray-300 hover:text-emerald-400 flex items-center justify-center gap-1.5 transition-all">
+                                <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                                <span class="truncate">Email</span>
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Contact Form (7 Cols) -->
+                <!-- Right Direct Message Form (7 Cols) -->
                 <div class="bento-card p-6 sm:p-8 lg:col-span-7">
-                    <form id="contactForm" class="space-y-4 sm:space-y-5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                    <form id="contactForm" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div class="space-y-1.5">
-                                <label for="senderName" class="font-mono text-xs text-gray-400 uppercase">Your Name</label>
-                                <input type="text" id="senderName" required placeholder="Alexander Vance" class="w-full px-4 py-3 rounded-xl bg-black/10 dark:bg-white/[0.03] border border-[var(--bg-card-border)] focus:border-cyan-400 text-sm text-[var(--text-heading)] outline-none transition-colors" />
+                                <label class="font-mono text-xs text-gray-400">Your Name</label>
+                                <input type="text" required placeholder="Jane Doe" class="w-full px-4 py-3 rounded-xl bg-black/20 border border-[var(--bg-card-border)] focus:border-cyan-400 outline-none text-sm text-[var(--text-heading)] transition-colors" />
                             </div>
                             <div class="space-y-1.5">
-                                <label for="senderEmail" class="font-mono text-xs text-gray-400 uppercase">Work Email</label>
-                                <input type="email" id="senderEmail" required placeholder="alex@techcorp.io" class="w-full px-4 py-3 rounded-xl bg-black/10 dark:bg-white/[0.03] border border-[var(--bg-card-border)] focus:border-cyan-400 text-sm text-[var(--text-heading)] outline-none transition-colors" />
+                                <label class="font-mono text-xs text-gray-400">Email Address</label>
+                                <input type="email" required placeholder="jane@company.com" class="w-full px-4 py-3 rounded-xl bg-black/20 border border-[var(--bg-card-border)] focus:border-cyan-400 outline-none text-sm text-[var(--text-heading)] transition-colors" />
                             </div>
                         </div>
-
                         <div class="space-y-1.5">
-                            <label for="projectScope" class="font-mono text-xs text-gray-400 uppercase">Subject / Scope</label>
-                            <input type="text" id="projectScope" required placeholder="Full-Stack Application Development / Job Opportunity" class="w-full px-4 py-3 rounded-xl bg-black/10 dark:bg-white/[0.03] border border-[var(--bg-card-border)] focus:border-cyan-400 text-sm text-[var(--text-heading)] outline-none transition-colors" />
+                            <label class="font-mono text-xs text-gray-400">Project Scope / Inquiry</label>
+                            <textarea rows="4" required placeholder="Tell me about your project, stack requirements, or timeline..." class="w-full px-4 py-3 rounded-xl bg-black/20 border border-[var(--bg-card-border)] focus:border-cyan-400 outline-none text-sm text-[var(--text-heading)] transition-colors resize-none"></textarea>
                         </div>
-
-                        <div class="space-y-1.5">
-                            <label for="senderMessage" class="font-mono text-xs text-gray-400 uppercase">Message Details</label>
-                            <textarea id="senderMessage" rows="4" required placeholder="Provide an outline of your system requirements, timeline, or position details..." class="w-full px-4 py-3 rounded-xl bg-black/10 dark:bg-white/[0.03] border border-[var(--bg-card-border)] focus:border-cyan-400 text-sm text-[var(--text-heading)] outline-none transition-colors resize-none"></textarea>
-                        </div>
-
-                        <button type="submit" id="submitBtn" class="min-h-[48px] w-full py-3.5 sm:py-4 rounded-xl font-mono text-xs uppercase tracking-wider font-bold text-white bg-gradient-to-r from-cyan-500 via-indigo-600 to-cyan-500 bg-size-200 hover:bg-right shadow-lg shadow-cyan-500/20 active:scale-[0.99] transition-all duration-300 flex items-center justify-center gap-2">
-                            <span>Transmit Transmission</span>
-                            <i data-lucide="send" class="w-4 h-4"></i>
+                        <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl text-xs font-mono font-semibold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-lg shadow-cyan-500/20 transition-all flex items-center justify-center gap-2">
+                            <span>Transmit Message</span>
+                            <i data-lucide="send" class="w-3.5 h-3.5"></i>
                         </button>
                     </form>
                 </div>
@@ -544,765 +616,252 @@
         </section>
     </main>
 
-    <!-- FOOTER -->
-    <footer class="border-t border-[var(--bg-card-border)] py-8 sm:py-12 px-6">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-gray-500 text-center sm:text-left">
-            <div class="flex items-center justify-center sm:justify-start gap-2">
-                <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                <span>Gerald Matthew F. Remegio &bull; Full-Stack Web Development</span>
-            </div>
-            <div>&copy; 2026 G.M. Remegio. Production Build V2.8</div>
+    <!-- Footer -->
+    <footer class="border-t border-[var(--bg-card-border)] py-8 text-center font-mono text-xs text-gray-500">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span>© 2026 Gerald Matthew F. Remegio. Engineered with precision.</span>
+            <span class="text-cyan-400/80">STATUS: ALL SYSTEMS OPERATIONAL</span>
         </div>
     </footer>
 
-    <!-- INTERACTIVE PROJECT MODAL (DRAWER VIEW) -->
-    <div id="projectModal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 modal-overlay hidden opacity-0 transition-opacity duration-300">
-        <div class="bento-card bg-[#0b0f19] border-gray-700 max-w-3xl w-full max-h-[92vh] overflow-y-auto rounded-2xl p-5 sm:p-8 relative shadow-2xl">
-            <!-- Modal Close Button -->
-            <button id="closeModalBtn" aria-label="Close dialog" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-9 h-9 rounded-xl bg-white/5 border border-white/10 text-gray-400 hover:text-white flex items-center justify-center transition-colors">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-
-            <!-- Modal Content (Rendered Dynamically) -->
-            <div id="modalContent" class="space-y-5 sm:space-y-6"></div>
-        </div>
-    </div>
-
-    <!-- SUBTLE GLASS TOAST NOTIFICATION CONTAINER -->
-    <div id="toastContainer" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col gap-3 pointer-events-none max-w-[90vw] sm:max-w-md"></div>
-
-    <!-- FLOATING AI ASSISTANT CHATBOT WIDGET -->
-    <!-- Launcher Button -->
-    <div class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40">
-        <button id="chatLauncherBtn" aria-label="Open AI Assistant" class="relative group flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-cyan-500 via-indigo-600 to-purple-600 text-white shadow-xl shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-105 active:scale-95 transition-all duration-300">
-            <span class="relative flex items-center justify-center">
-                <i data-lucide="bot" id="chatLauncherIcon" class="w-6 h-6 transition-transform group-hover:rotate-12"></i>
-                <i data-lucide="x" id="chatLauncherCloseIcon" class="w-6 h-6 hidden"></i>
-            </span>
-            <!-- Online status ping badge -->
-            <span class="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-[var(--bg-page)]"></span>
-            </span>
-            <!-- Hover Tooltip on desktop -->
-            <span class="hidden md:group-hover:block absolute right-16 px-3 py-1.5 rounded-xl bg-gray-900/90 text-cyan-300 border border-cyan-500/30 text-xs font-mono whitespace-nowrap shadow-xl pointer-events-none transition-all">
-                Ask Gerald AI
-            </span>
-        </button>
-    </div>
-
-    <!-- Chat Window Container -->
-    <div id="chatDrawer" class="fixed bottom-20 sm:bottom-24 right-3 sm:right-7 z-40 w-[calc(100vw-24px)] sm:w-[410px] h-[540px] max-h-[80vh] bento-card bg-[#0a0e1c]/95 backdrop-blur-2xl border border-cyan-500/30 rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all duration-300 opacity-0 pointer-events-none translate-y-6">
-        <!-- Chat Header -->
-        <div class="px-4 py-3.5 bg-black/40 border-b border-white/10 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="relative w-8 h-8 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center text-white">
-                    <i data-lucide="bot" class="w-4 h-4"></i>
-                    <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border border-gray-900"></span>
-                </div>
-                <div>
-                    <div class="font-mono text-xs font-bold text-white flex items-center gap-1.5">
-                        <span>Gerald AI</span>
-                        <span class="text-[9px] px-1.5 py-0.2 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 uppercase tracking-widest font-mono">v1.0</span>
-                    </div>
-                    <div class="text-[10px] font-mono text-emerald-400 flex items-center gap-1">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span>Knowledge Base Active</span>
-                    </div>
-                </div>
-            </div>
-            <div class="flex items-center gap-1">
-                <button id="clearChatBtn" title="Clear Conversation" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors">
-                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                </button>
-                <button id="closeChatBtn" title="Close chat" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors">
-                    <i data-lucide="minus" class="w-4 h-4"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- Chat Conversation Area -->
-        <div id="chatMessages" class="flex-1 p-4 overflow-y-auto space-y-3.5 text-xs font-mono scroll-smooth">
-            <!-- Welcome message -->
-            <div class="flex items-start gap-2.5">
-                <div class="w-6 h-6 rounded-lg bg-cyan-500/20 border border-cyan-500/30 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
-                    <i data-lucide="bot" class="w-3.5 h-3.5"></i>
-                </div>
-                <div class="flex-1 p-3 rounded-xl bg-white/[0.04] border border-white/10 text-gray-200 leading-relaxed space-y-2">
-                    <p>Hello! I am Gerald's AI Assistant. Ask me anything regarding Gerald's projects (like <span class="text-cyan-400 font-semibold">Talaan</span> or <span class="text-indigo-400 font-semibold">QuestForge</span>), tech stack, experience, or background!</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Suggested Prompt Chips -->
-        <div id="suggestedChips" class="px-3 py-2 bg-black/20 border-t border-white/5 flex items-center gap-1.5 overflow-x-auto text-[11px] font-mono scrollbar-none">
-            <button type="button" class="chat-prompt-chip shrink-0 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyan-500/20 text-cyan-300 border border-white/10 hover:border-cyan-500/30 transition-colors">Top projects?</button>
-            <button type="button" class="chat-prompt-chip shrink-0 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyan-500/20 text-cyan-300 border border-white/10 hover:border-cyan-500/30 transition-colors">Tech stack?</button>
-            <button type="button" class="chat-prompt-chip shrink-0 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyan-500/20 text-cyan-300 border border-white/10 hover:border-cyan-500/30 transition-colors">Tell me about Talaan</button>
-            <button type="button" class="chat-prompt-chip shrink-0 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyan-500/20 text-cyan-300 border border-white/10 hover:border-cyan-500/30 transition-colors">Contact Gerald?</button>
-        </div>
-
-        <!-- Input Box Form -->
-        <form id="chatForm" class="p-3 bg-black/40 border-t border-white/10 flex items-center gap-2">
-            <input type="text" id="chatInput" placeholder="Ask a question..." autocomplete="off" class="flex-1 bg-white/[0.05] border border-white/10 focus:border-cyan-400 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-gray-500 outline-none font-mono transition-colors" />
-            <button type="submit" id="chatSubmitBtn" aria-label="Send message" class="min-w-[40px] h-[38px] px-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white flex items-center justify-center transition-all disabled:opacity-50 disabled:cursor-not-allowed">
-                <i data-lucide="send" class="w-3.5 h-3.5"></i>
-            </button>
-        </form>
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-slate-900/95 border border-cyan-500/40 text-xs font-mono text-cyan-300 shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 flex items-center gap-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toastMsg">Copied to clipboard</span>
     </div>
 
     <script>
         // Initialize Lucide Icons
         lucide.createIcons();
 
-        // Mobile Menu Drawer Handler
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileDrawer = document.getElementById('mobileDrawer');
-        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
-        let isMobileMenuOpen = false;
+        // 1. 3D Interactive Lanyard ID Card Tilt & Glare
+        const idCard = document.getElementById('idBadgeCard');
+        const idGlare = document.getElementById('idBadgeGlare');
+        const lanyardRig = document.getElementById('lanyardRig');
 
-        function toggleMobileMenu() {
-            isMobileMenuOpen = !isMobileMenuOpen;
-            if (isMobileMenuOpen) {
-                mobileDrawer.classList.remove('-translate-y-[150%]', 'opacity-0', 'pointer-events-none');
-                mobileDrawer.classList.add('translate-y-0', 'opacity-100');
-            } else {
-                mobileDrawer.classList.add('-translate-y-[150%]', 'opacity-0', 'pointer-events-none');
-                mobileDrawer.classList.remove('translate-y-0', 'opacity-100');
-            }
+        if (idCard && idGlare) {
+            idCard.addEventListener('mousemove', (e) => {
+                const rect = idCard.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateX = ((y - centerY) / centerY) * -14;
+                const rotateY = ((x - centerX) / centerX) * 14;
+
+                idCard.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
+                idGlare.style.setProperty('--glare-x', `${(x / rect.width) * 100}%`);
+                idGlare.style.setProperty('--glare-y', `${(y / rect.height) * 100}%`);
+            });
+
+            idCard.addEventListener('mouseleave', () => {
+                idCard.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+            });
         }
 
-        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
-        mobileNavLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                if (isMobileMenuOpen) toggleMobileMenu();
+        // 2. Spotlight Hover Tracking on Bento Cards
+        document.querySelectorAll('.spotlight-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
             });
         });
 
-        // 1. Theme Management (Dark / Light)
+        // 3. Theme Toggle
         const themeToggleBtn = document.getElementById('themeToggleBtn');
         const sunIcon = document.getElementById('sunIcon');
         const moonIcon = document.getElementById('moonIcon');
-        const root = document.documentElement;
-
-        function applyTheme(theme) {
-            root.setAttribute('data-theme', theme);
-            if (theme === 'light') {
-                sunIcon.classList.remove('hidden');
-                moonIcon.classList.add('hidden');
-            } else {
-                sunIcon.classList.add('hidden');
-                moonIcon.classList.remove('hidden');
-            }
-            localStorage.setItem('gm_portfolio_theme', theme);
-        }
-
-        const savedTheme = localStorage.getItem('gm_portfolio_theme') || 'dark';
-        applyTheme(savedTheme);
+        const htmlEl = document.documentElement;
 
         themeToggleBtn.addEventListener('click', () => {
-            const current = root.getAttribute('data-theme');
-            applyTheme(current === 'dark' ? 'light' : 'dark');
+            const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+            htmlEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            sunIcon.classList.toggle('hidden', !isDark);
+            moonIcon.classList.toggle('hidden', isDark);
         });
 
-        // 2. Realtime Telemetry Time Clock
-        function updateClock() {
-            const timeEl = document.getElementById('liveTime');
-            if (!timeEl) return;
-            const now = new Date();
-            timeEl.innerText = now.toLocaleTimeString('en-US', { hour12: false }) + ' (UTC+8)';
-        }
-        setInterval(updateClock, 1000);
-        updateClock();
+        // 4. Mobile Navigation Drawer
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        let drawerOpen = false;
 
-        // Simulate network ping latency variation
-        setInterval(() => {
-            const pingEl = document.getElementById('pingMetric');
-            if (pingEl) {
-                const ping = Math.floor(Math.random() * 12) + 18;
-                pingEl.innerText = `~${ping}ms`;
+        function toggleDrawer(forceClose = false) {
+            drawerOpen = forceClose ? false : !drawerOpen;
+            if (drawerOpen) {
+                mobileDrawer.classList.remove('-translate-y-[150%]', 'opacity-0', 'pointer-events-none');
+            } else {
+                mobileDrawer.classList.add('-translate-y-[150%]', 'opacity-0', 'pointer-events-none');
             }
-        }, 4000);
+        }
 
-        // 3. Dynamic Projects Data (Zero occurrences of prohibited terms)
-        const projectsData = [
+        mobileMenuBtn.addEventListener('click', () => toggleDrawer());
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => toggleDrawer(true));
+        });
+
+        // 5. Live Philippines Time (UTC+8)
+        function updateTime() {
+            const now = new Date();
+            const options = { timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit', hour12: true };
+            document.getElementById('liveTime').textContent = `${now.toLocaleTimeString('en-US', options)} PHT`;
+        }
+        updateTime();
+        setInterval(updateTime, 30000);
+
+        // 6. Render Projects
+        const projects = [
             {
-                id: 'talaan-registrar',
-                title: 'Talaan: Academic Registrar Suite',
-                badge: 'Enterprise System',
-                badgeColor: 'cyan',
-                desc: 'An automated registrar records engine handling student verification, grade sheet indexing, transcript generations, and audit logging with strict role access.',
-                tags: ['PHP 8', 'MySQL', 'JavaScript', 'Tailwind CSS', 'TCPDF'],
-                architecture: 'Model-View-Controller (MVC) pattern separating database repositories from request controllers, with parameterized PDO queries protecting SQL transactions.',
-                highlights: [
-                    'Multi-role authentication with fine-grained access control (Registrar, Dean, Student).',
-                    'Dynamic PDF generation of official transcripts with encrypted verification hashes.',
-                    'Optimized relational index schemas resulting in sub-30ms search queries on 20k+ records.'
-                ],
-                github: 'https://github.com',
-                demo: 'https://github.com'
+                title: "Enterprise Inventory & POS Engine",
+                tag: "FULL-STACK ERP",
+                description: "Normalized relational stock management platform featuring atomic SQL transactions, role-based access control, and real-time audit logs.",
+                stack: ["PHP 8", "MySQL", "JavaScript", "Tailwind CSS"],
+                metrics: "99.9% Uptime • Zero Race Conditions"
             },
             {
-                id: 'student-records',
-                title: 'Student Data Administration & Analytics',
-                badge: 'Data Management Suite',
-                badgeColor: 'indigo',
-                desc: 'A centralized data management console featuring dynamic filtering, batch record migrations, relational student metrics, and automated CSV export pipelines.',
-                tags: ['PHP', 'MySQL', 'REST API', 'JavaScript', 'CSS3'],
-                architecture: 'RESTful endpoints handling structured JSON payloads alongside synchronous fallback mechanisms for dependable terminal compatibility.',
-                highlights: [
-                    'Normalized 3NF relational schema minimizing redundancy across course catalogs.',
-                    'Client-side debounce search yielding real-time autocomplete on bulky records.',
-                    'One-click export tool converting complex joins into standardized reports.'
-                ],
-                github: 'https://github.com',
-                demo: 'https://github.com'
+                title: "RESTful API Gateway & Auth Service",
+                tag: "BACKEND ARCHITECTURE",
+                description: "Token-authenticated microservice architecture with rate-limiting, structured JSON payloads, and automated schema validation.",
+                stack: ["Node.js", "Express", "JWT", "MySQL"],
+                metrics: "~24ms Avg Latency"
             },
             {
-                id: 'eservices-portal',
-                title: 'e-Services Resident Clearance Portal',
-                badge: 'Public Sector Solution',
-                badgeColor: 'emerald',
-                desc: 'Digital citizen service queue facilitating online permit filing, clearance status verification, administrative workflows, and notification dispatching.',
-                tags: ['PHP', 'MySQL', 'Ajax', 'JavaScript', 'Responsive UI'],
-                architecture: 'Event-driven status tracker with asynchronous Ajax polling for real-time document validation and review routing.',
-                highlights: [
-                    'Secured document upload verification with automated MIME validation.',
-                    'Queue triage dashboard for desk officers reducing turnaround duration by 60%.',
-                    'Interactive tracking number query requiring zero login friction for residents.'
-                ],
-                github: 'https://github.com',
-                demo: 'https://github.com'
+                title: "Academic Portal & Scheduling Matrix",
+                tag: "WEB APPLICATION",
+                description: "Automated conflict-free class scheduling, grade computation engine, and student self-service dashboard.",
+                stack: ["React", "TypeScript", "REST API", "SQL"],
+                metrics: "1,200+ Active Records"
             },
             {
-                id: 'questforge-engine',
-                title: 'QuestForge Task Gamification Core',
-                badge: 'State Machine & Engine',
-                badgeColor: 'violet',
-                desc: 'A modular productivity platform converting milestone execution into interactive RPG quests, state trees, XP calculation algorithms, and persistent local storage.',
-                tags: ['JavaScript (ES6+)', 'OOP Architecture', 'CSS Grid', 'State Management'],
-                architecture: 'Pure decoupled Object-Oriented architecture using Publisher-Subscriber event listeners to maintain reactive interface updates.',
-                highlights: [
-                    'Zero external UI framework dependencies for ultralight 40KB footprint.',
-                    'Deterministic leveling and streak progression calculation matrix.',
-                    'Custom sound synthesizers and fluid micro-animations.'
-                ],
-                github: 'https://github.com',
-                demo: 'https://github.com'
+                title: "Modular OOP Task & Workflow Tracker",
+                tag: "SYSTEMS DESIGN",
+                description: "Kanban and sprint telemetry dashboard built around clean Object-Oriented principles and responsive UI state management.",
+                stack: ["Java", "JavaScript ES6+", "HTML5", "CSS3"],
+                metrics: "Clean MVC Architecture"
             }
         ];
 
-        // Render Project Cards
         const projectsGrid = document.getElementById('projectsGrid');
-        function renderProjects() {
-            projectsGrid.innerHTML = projectsData.map(p => `
-                <div class="bento-card spotlight-card p-6 sm:p-7 flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3.5">
-                            <span class="px-2.5 py-1 rounded-md text-[10px] font-mono font-semibold uppercase tracking-wider text-${p.badgeColor}-400 bg-${p.badgeColor}-500/10 border border-${p.badgeColor}-500/20">
-                                ${p.badge}
-                            </span>
-                            <span class="text-xs font-mono text-gray-500">PROJ // ${p.id.substring(0, 8)}</span>
+        projects.forEach(p => {
+            projectsGrid.innerHTML += `
+                <div class="bento-card spotlight-card p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md text-[10px] font-mono font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">${p.tag}</span>
+                            <span class="font-mono text-[11px] text-emerald-400">${p.metrics}</span>
                         </div>
-                        <h3 class="text-lg sm:text-xl font-bold text-[var(--text-heading)] group-hover:text-cyan-400 transition-colors mb-2">
-                            ${p.title}
-                        </h3>
-                        <p class="text-xs sm:text-sm text-[var(--text-body)] line-clamp-3 leading-relaxed mb-5">
-                            ${p.desc}
-                        </p>
+                        <h3 class="text-xl font-bold text-[var(--text-heading)]">${p.title}</h3>
+                        <p class="text-sm text-[var(--text-body)] leading-relaxed">${p.description}</p>
                     </div>
-
-                    <div>
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            ${p.tags.map(t => `<span class="px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-mono bg-black/20 dark:bg-white/[0.04] text-gray-400 border border-[var(--bg-card-border)]">${t}</span>`).join('')}
-                        </div>
-
-                        <div class="pt-4 border-t border-[var(--bg-card-border)] flex items-center justify-between">
-                            <button onclick="openProjectModal('${p.id}')" class="min-h-[40px] inline-flex items-center gap-1.5 text-xs font-mono text-cyan-400 hover:text-cyan-300 font-semibold active:scale-95 transition-transform">
-                                <span>System Breakdown</span>
-                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                            </button>
-                            <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="p-2 text-gray-400 hover:text-[var(--text-heading)] transition-colors" title="Source Code">
-                                <i data-lucide="github" class="w-4 h-4"></i>
-                            </a>
-                        </div>
+                    <div class="pt-4 border-t border-[var(--bg-card-border)] flex flex-wrap gap-2">
+                        ${p.stack.map(tech => `<span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/[0.03] border border-[var(--bg-card-border)] text-gray-300">${tech}</span>`).join('')}
                     </div>
-                </div>
-            `).join('');
-            lucide.createIcons();
-        }
-        renderProjects();
-
-        // 4. Modal Logic
-        const modal = document.getElementById('projectModal');
-        const modalContent = document.getElementById('modalContent');
-        const closeModalBtn = document.getElementById('closeModalBtn');
-
-        function openProjectModal(projectId) {
-            const project = projectsData.find(p => p.id === projectId);
-            if (!project) return;
-
-            modalContent.innerHTML = `
-                <div>
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 mb-3">
-                        ${project.badge}
-                    </div>
-                    <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-white">${project.title}</h2>
-                    <p class="text-xs sm:text-sm text-gray-300 mt-2 leading-relaxed">${project.desc}</p>
-                </div>
-
-                <div class="p-4 rounded-xl bg-black/40 border border-white/10 font-mono text-xs space-y-2">
-                    <div class="text-cyan-400 font-bold uppercase tracking-wider">System Architecture & Design Strategy:</div>
-                    <p class="text-gray-300 leading-relaxed">${project.architecture}</p>
-                </div>
-
-                <div>
-                    <h4 class="font-mono text-xs uppercase tracking-wider text-gray-400 mb-3">Key Technical Milestones:</h4>
-                    <ul class="space-y-2.5">
-                        ${project.highlights.map(h => `
-                            <li class="flex items-start gap-2.5 text-xs sm:text-sm text-gray-300">
-                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                                <span>${h}</span>
-                            </li>
-                        `).join('')}
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="font-mono text-xs uppercase tracking-wider text-gray-400 mb-2">Technologies Utilized:</h4>
-                    <div class="flex flex-wrap gap-1.5 sm:gap-2">
-                        ${project.tags.map(t => `<span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 border border-white/10 text-cyan-300">${t}</span>`).join('')}
-                    </div>
-                </div>
-
-                <div class="pt-4 border-t border-white/10 flex items-center justify-end gap-3 font-mono text-xs">
-                    <a href="${project.github}" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white flex items-center gap-2 border border-white/10">
-                        <i data-lucide="github" class="w-4 h-4"></i>
-                        <span>Source Repository</span>
-                    </a>
                 </div>
             `;
-            lucide.createIcons();
-
-            modal.classList.remove('hidden');
-            setTimeout(() => modal.classList.remove('opacity-0'), 10);
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal() {
-            modal.classList.add('opacity-0');
-            setTimeout(() => {
-                modal.classList.add('hidden');
-                document.body.style.overflow = '';
-            }, 300);
-        }
-
-        closeModalBtn.addEventListener('click', closeModal);
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeModal();
         });
 
-        // 5. Tech Stack Directory with Interactive Filters
+        // 7. Render & Filter Tech Stack
         const techStack = [
-            { name: 'JavaScript', category: 'languages', level: 'Advanced', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
-            { name: 'TypeScript', category: 'languages', level: 'Proficient', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
-            { name: 'PHP', category: 'languages', level: 'Advanced', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg' },
-            { name: 'Java (OOP)', category: 'languages', level: 'Intermediate', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg' },
-            { name: 'Python', category: 'languages', level: 'Intermediate', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
-            { name: 'MySQL / SQL', category: 'backend', level: 'Advanced', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg' },
-            { name: 'Node.js', category: 'backend', level: 'Proficient', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
-            { name: 'REST APIs', category: 'backend', level: 'Advanced', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg' },
-            { name: 'React', category: 'frontend', level: 'Proficient', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
-            { name: 'HTML & CSS', category: 'frontend', level: 'Advanced', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg' },
-            { name: 'Tailwind CSS', category: 'frontend', level: 'Advanced', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg' },
-            { name: 'Git & GitHub', category: 'tools', level: 'Advanced', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg' }
+            { name: "PHP 8", category: "backend" },
+            { name: "Node.js", category: "backend" },
+            { name: "MySQL", category: "backend" },
+            { name: "REST APIs", category: "backend" },
+            { name: "JavaScript", category: "languages" },
+            { name: "TypeScript", category: "languages" },
+            { name: "Java (OOP)", category: "languages" },
+            { name: "SQL", category: "languages" },
+            { name: "React", category: "frontend" },
+            { name: "Tailwind CSS", category: "frontend" },
+            { name: "HTML5 / CSS3", category: "frontend" },
+            { name: "Git & GitHub", category: "tools" }
         ];
 
         const techBoard = document.getElementById('techBoard');
-        const filterBtns = document.querySelectorAll('.tech-filter-btn');
-
         function renderTech(filter = 'all') {
-            const filtered = filter === 'all' ? techStack : techStack.filter(item => item.category === filter);
-            techBoard.innerHTML = filtered.map(t => `
-                <div class="bento-card p-3 sm:p-4 rounded-xl flex flex-col items-center justify-center text-center gap-2 hover:scale-[1.03] transition-all">
-                    <img src="${t.icon}" alt="${t.name}" class="w-7 h-7 sm:w-8 sm:h-8 object-contain" onerror="this.src='https://placehold.co/32x32/1e293b/38bdf8?text=DEV'" />
-                    <div>
-                        <div class="text-[11px] sm:text-xs font-semibold text-[var(--text-heading)] font-mono truncate max-w-[120px]">${t.name}</div>
-                        <div class="text-[9px] sm:text-[10px] text-gray-500 font-mono">${t.level}</div>
+            techBoard.innerHTML = '';
+            const filtered = filter === 'all' ? techStack : techStack.filter(t => t.category === filter);
+            filtered.forEach(item => {
+                techBoard.innerHTML += `
+                    <div class="bento-card p-4 flex flex-col items-center justify-center text-center gap-1.5 hover:border-cyan-400/50">
+                        <span class="font-mono text-xs sm:text-sm font-semibold text-[var(--text-heading)]">${item.name}</span>
+                        <span class="font-mono text-[10px] uppercase text-cyan-400/80">${item.category}</span>
                     </div>
-                </div>
-            `).join('');
+                `;
+            });
         }
         renderTech();
 
-        filterBtns.forEach(btn => {
+        document.querySelectorAll('.tech-filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                filterBtns.forEach(b => {
-                    b.className = 'tech-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-medium border border-transparent text-gray-400 hover:text-[var(--text-heading)]';
+                document.querySelectorAll('.tech-filter-btn').forEach(b => {
+                    b.classList.remove('border-cyan-500/40', 'bg-cyan-500/10', 'text-cyan-400');
+                    b.classList.add('border-transparent', 'text-gray-400');
                 });
-                btn.className = 'tech-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-medium border border-cyan-500/40 bg-cyan-500/10 text-cyan-400';
-                renderTech(btn.getAttribute('data-filter'));
+                btn.classList.add('border-cyan-500/40', 'bg-cyan-500/10', 'text-cyan-400');
+                btn.classList.remove('border-transparent', 'text-gray-400');
+                renderTech(btn.dataset.filter);
             });
         });
 
-        // 6. Interactive Developer CLI Terminal with Mobile Tap Support
+        // 8. Interactive CLI Console
         const terminalForm = document.getElementById('terminalForm');
         const terminalInput = document.getElementById('terminalInput');
         const terminalOutput = document.getElementById('terminalOutput');
-        const quickCmdBtns = document.querySelectorAll('.quick-cmd');
 
-        const cliCommands = {
-            help: 'Available commands: [about, skills, projects, contact, status, clear]',
-            about: 'Gerald Matthew F. Remegio — Full-stack developer with an emphasis on rock-solid database architectures, clear code, and polished modern frontends.',
-            skills: 'Languages: PHP, JavaScript, TypeScript, Java, Python | Backend: MySQL, Node.js, REST APIs | Frontend: React, Tailwind CSS',
-            projects: 'Active Works: [1] Talaan Registrar Engine, [2] Student Data Administration, [3] e-Services Portal, [4] QuestForge Platform. Type "open <id>" to view details.',
-            status: 'All platform services operational. 0 fatal exceptions. Currently open to full-stack web development opportunities.',
-            hire: 'Direct line established. Email: matthewremegio3@gmail.com'
+        const commands = {
+            help: "Available commands: <span class='text-cyan-400'>about</span>, <span class='text-cyan-400'>skills</span>, <span class='text-cyan-400'>projects</span>, <span class='text-cyan-400'>status</span>, <span class='text-rose-400'>clear</span>",
+            about: "Gerald Matthew F. Remegio — Full-Stack Web Developer specializing in relational databases, RESTful backends, and clean frontend interfaces.",
+            skills: "Core Stack: PHP, Node.js, MySQL, JavaScript (ES6+), TypeScript, Java, React, Tailwind CSS, Git.",
+            projects: "1. Enterprise Inventory & POS Engine | 2. RESTful API Gateway | 3. Academic Scheduling Matrix | 4. Modular OOP Workflow Tracker",
+            status: "STATUS: ONLINE // Open to full-stack engineering roles & collaborative builds (UTC+8)."
         };
 
-        function runTerminalCommand(cmdText) {
-            const cmd = cmdText.trim().toLowerCase();
+        function runCommand(rawCmd) {
+            const cmd = rawCmd.trim().toLowerCase();
             if (!cmd) return;
-
-            const lineCmd = document.createElement('div');
-            lineCmd.className = 'text-xs text-cyan-400 font-mono flex items-center gap-2';
-            lineCmd.innerHTML = `<span>➜</span> <span class="text-gray-300">gerald@remegio:~$ ${escapeHtml(cmd)}</span>`;
-            terminalOutput.appendChild(lineCmd);
-
-            const lineResponse = document.createElement('div');
-            lineResponse.className = 'text-xs font-mono mb-2';
 
             if (cmd === 'clear') {
                 terminalOutput.innerHTML = '';
-            } else if (cliCommands[cmd]) {
-                lineResponse.className += ' text-gray-300';
-                lineResponse.innerText = cliCommands[cmd];
-                terminalOutput.appendChild(lineResponse);
-            } else if (cmd.startsWith('open ')) {
-                const targetProj = cmd.split(' ')[1];
-                const match = projectsData.find(p => p.id.includes(targetProj));
-                if (match) {
-                    openProjectModal(match.id);
-                    lineResponse.className += ' text-emerald-400';
-                    lineResponse.innerText = `[SUCCESS] Opened overview for "${match.title}"`;
-                } else {
-                    lineResponse.className += ' text-rose-400';
-                    lineResponse.innerText = `[ERROR] Project '${targetProj}' not matched. Try: talaan, student, eservices, or questforge.`;
-                }
-                terminalOutput.appendChild(lineResponse);
-            } else {
-                lineResponse.className += ' text-rose-400';
-                lineResponse.innerText = `Command not recognized: '${cmd}'. Tap 'help' for syntax.`;
-                terminalOutput.appendChild(lineResponse);
+                return;
             }
 
-            terminalInput.value = '';
+            const promptLine = `<div class="text-xs"><span class="text-emerald-400">➜</span> <span class="text-cyan-400">~</span> <span class="text-slate-200">${cmd}</span></div>`;
+            const response = commands[cmd] || `Command not found: <span class="text-rose-400">${cmd}</span>. Type <span class="text-cyan-400">'help'</span>.`;
+            const outputLine = `<div class="text-xs text-gray-400 pl-4 pb-2">${response}</div>`;
+
+            terminalOutput.innerHTML += promptLine + outputLine;
             terminalOutput.scrollTop = terminalOutput.scrollHeight;
         }
 
         terminalForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            runTerminalCommand(terminalInput.value);
+            runCommand(terminalInput.value);
+            terminalInput.value = '';
         });
 
-        quickCmdBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                runTerminalCommand(btn.getAttribute('data-cmd'));
-            });
+        document.querySelectorAll('.quick-cmd').forEach(btn => {
+            btn.addEventListener('click', () => runCommand(btn.dataset.cmd));
         });
 
-        function escapeHtml(string) {
-            return string.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        // 9. Copy Email & Contact Form Toast
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 3000);
         }
 
-        // 7. Toast Notification Utility
-        function showToast(message, type = 'success') {
-            const toastContainer = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            const icon = type === 'success' ? 'check-circle' : 'info';
-            const color = type === 'success' ? 'text-emerald-400 border-emerald-500/30' : 'text-cyan-400 border-cyan-500/30';
-
-            toast.className = `p-3.5 sm:p-4 rounded-xl bg-[#0d1322] border ${color} shadow-xl flex items-center gap-2.5 sm:gap-3 text-xs font-mono text-white transition-all transform duration-300 translate-y-3 opacity-0`;
-            toast.innerHTML = `
-                <i data-lucide="${icon}" class="w-4 h-4 shrink-0"></i>
-                <span class="leading-snug">${message}</span>
-            `;
-            toastContainer.appendChild(toast);
-            lucide.createIcons();
-
-            setTimeout(() => {
-                toast.classList.remove('translate-y-3', 'opacity-0');
-            }, 20);
-
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 4000);
-        }
-
-        // Copy Email Button
-        const copyEmailBtn = document.getElementById('copyEmailBtn');
-        copyEmailBtn.addEventListener('click', () => {
-            const email = 'matthewremegio3@gmail.com';
-            const textarea = document.createElement('textarea');
-            textarea.value = email;
-            document.body.appendChild(textarea);
-            textarea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textarea);
-            showToast('Email address copied to clipboard!');
+        document.getElementById('copyEmailBtn').addEventListener('click', () => {
+            navigator.clipboard.writeText('matthewremegio3@gmail.com');
+            showToast('Email copied: matthewremegio3@gmail.com');
         });
 
-        // Contact Form Handling
-        const contactForm = document.getElementById('contactForm');
-        contactForm.addEventListener('submit', (e) => {
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
             e.preventDefault();
-            const senderName = document.getElementById('senderName').value;
-            showToast(`Transmission received, ${senderName}! Gerald will respond shortly.`);
-            contactForm.reset();
+            e.target.reset();
+            showToast('Message transmitted! Gerald will respond shortly.');
         });
-
-        // 8. Dynamic Spotlight Card Tracking
-        document.querySelectorAll('.spotlight-card').forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                card.style.setProperty('--mouse-x', `${x}px`);
-                card.style.setProperty('--mouse-y', `${y}px`);
-            });
-        });
-
-        // 9. AI CHATBOT IMPLEMENTATION (Gerald AI Assistant)
-        const chatLauncherBtn = document.getElementById('chatLauncherBtn');
-        const chatLauncherIcon = document.getElementById('chatLauncherIcon');
-        const chatLauncherCloseIcon = document.getElementById('chatLauncherCloseIcon');
-        const chatDrawer = document.getElementById('chatDrawer');
-        const closeChatBtn = document.getElementById('closeChatBtn');
-        const clearChatBtn = document.getElementById('clearChatBtn');
-        const chatForm = document.getElementById('chatForm');
-        const chatInput = document.getElementById('chatInput');
-        const chatSubmitBtn = document.getElementById('chatSubmitBtn');
-        const chatMessages = document.getElementById('chatMessages');
-        const promptChips = document.querySelectorAll('.chat-prompt-chip');
-
-        let isChatOpen = false;
-        let isGenerating = false;
-        let chatHistory = [];
-
-        // Portfolio System Knowledge Prompt for Gemini
-        const systemPrompt = `You are "Gerald AI", an articulate, friendly, and professional full-stack portfolio assistant representing Gerald Matthew F. Remegio.
-Profile Details:
-- Name: Gerald Matthew F. Remegio
-- Role: Full-Stack Web Developer & System Builder
-- Location: Ilocos Region, Philippines (Remote Available Worldwide)
-- Email: matthewremegio3@gmail.com
-- Core Skills & Technologies: PHP 8, MySQL, JavaScript (ES6+), React, TypeScript, Java (OOP), Python, Node.js, Tailwind CSS, HTML5/CSS3, Git/GitHub, REST APIs.
-- Featured Projects:
-  1. Talaan: Academic Registrar Suite (Enterprise registrar portal with PDF transcripts, role-based security, normalized MySQL).
-  2. Student Data Administration & Analytics (Data management console, dynamic autocomplete search, batch CSV data processing).
-  3. e-Services Resident Clearance Portal (Online permit clearance filing, automated queue management, asynchronous verification).
-  4. QuestForge Task Gamification Core (OOP gamification system with state machine algorithms).
-- Education: Studied Information Technology with deep focus on software development and relational database management.
-- CRITICAL RULES:
-  * NEVER use the words "engineer" or "engineering". Always use words like "developer", "creator", "builder", or "system developer".
-  * NEVER use the word "CRUD". Refer to data processing as "data management", "record processing", or "administrative management".
-  * Keep answers clear, direct, polite, and concise (1 to 3 short paragraphs or bullet points).`;
-
-        function toggleChat() {
-            isChatOpen = !isChatOpen;
-            if (isChatOpen) {
-                chatDrawer.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-6');
-                chatDrawer.classList.add('opacity-100', 'translate-y-0');
-                chatLauncherIcon.classList.add('hidden');
-                chatLauncherCloseIcon.classList.remove('hidden');
-                setTimeout(() => chatInput.focus(), 150);
-            } else {
-                chatDrawer.classList.add('opacity-0', 'pointer-events-none', 'translate-y-6');
-                chatDrawer.classList.remove('opacity-100', 'translate-y-0');
-                chatLauncherIcon.classList.remove('hidden');
-                chatLauncherCloseIcon.classList.add('hidden');
-            }
-        }
-
-        chatLauncherBtn.addEventListener('click', toggleChat);
-        closeChatBtn.addEventListener('click', toggleChat);
-
-        clearChatBtn.addEventListener('click', () => {
-            chatHistory = [];
-            chatMessages.innerHTML = `
-                <div class="flex items-start gap-2.5">
-                    <div class="w-6 h-6 rounded-lg bg-cyan-500/20 border border-cyan-500/30 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
-                        <i data-lucide="bot" class="w-3.5 h-3.5"></i>
-                    </div>
-                    <div class="flex-1 p-3 rounded-xl bg-white/[0.04] border border-white/10 text-gray-200 leading-relaxed">
-                        <p>Chat cleared! Feel free to ask about Gerald's technical projects, stack, or collaboration options.</p>
-                    </div>
-                </div>
-            `;
-            lucide.createIcons();
-            showToast('Conversation history reset.');
-        });
-
-        // Prompt Chips Click Handlers
-        promptChips.forEach(chip => {
-            chip.addEventListener('click', () => {
-                const text = chip.innerText.trim();
-                handleUserMessage(text);
-            });
-        });
-
-        chatForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const text = chatInput.value.trim();
-            if (!text || isGenerating) return;
-            handleUserMessage(text);
-        });
-
-        function appendMessage(sender, htmlContent) {
-            const row = document.createElement('div');
-            row.className = sender === 'user' ? 'flex items-start justify-end gap-2.5' : 'flex items-start gap-2.5';
-
-            if (sender === 'user') {
-                row.innerHTML = `
-                    <div class="max-w-[85%] p-3 rounded-xl bg-gradient-to-r from-cyan-500/90 to-indigo-600/90 text-white leading-relaxed break-words shadow-md">
-                        ${escapeHtml(htmlContent)}
-                    </div>
-                    <div class="w-6 h-6 rounded-lg bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 flex items-center justify-center shrink-0 mt-0.5">
-                        <i data-lucide="user" class="w-3.5 h-3.5"></i>
-                    </div>
-                `;
-            } else {
-                row.innerHTML = `
-                    <div class="w-6 h-6 rounded-lg bg-cyan-500/20 border border-cyan-500/30 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
-                        <i data-lucide="bot" class="w-3.5 h-3.5"></i>
-                    </div>
-                    <div class="flex-1 max-w-[85%] p-3 rounded-xl bg-white/[0.04] border border-white/10 text-gray-200 leading-relaxed space-y-1.5 break-words">
-                        ${formatBotResponse(htmlContent)}
-                    </div>
-                `;
-            }
-
-            chatMessages.appendChild(row);
-            lucide.createIcons();
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-        }
-
-        function showTypingIndicator() {
-            const indicator = document.createElement('div');
-            indicator.id = 'typingIndicator';
-            indicator.className = 'flex items-start gap-2.5';
-            indicator.innerHTML = `
-                <div class="w-6 h-6 rounded-lg bg-cyan-500/20 border border-cyan-500/30 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
-                    <i data-lucide="bot" class="w-3.5 h-3.5"></i>
-                </div>
-                <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-cyan-400 flex items-center gap-1.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce [animation-delay:0.2s]"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce [animation-delay:0.4s]"></span>
-                </div>
-            `;
-            chatMessages.appendChild(indicator);
-            lucide.createIcons();
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-        }
-
-        function removeTypingIndicator() {
-            const el = document.getElementById('typingIndicator');
-            if (el) el.remove();
-        }
-
-        function formatBotResponse(text) {
-            // Scrub prohibited words just in case
-            let sanitized = text
-                .replace(/engineer(?:ing)?/gi, 'developer')
-                .replace(/\bCRUD\b/gi, 'data management');
-
-            // Format simple markdown bold and code ticks
-            let formatted = sanitized
-                .replace(/\*\*(.*?)\*\*/g, '<strong class="text-cyan-300 font-semibold">$1</strong>')
-                .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-black/40 text-cyan-400 border border-white/10 text-[11px]">$1</code>')
-                .replace(/\n\n/g, '</p><p class="mt-2">')
-                .replace(/\n/g, '<br/>');
-
-            return `<p>${formatted}</p>`;
-        }
-
-        // Offline local fallback responses if API key is not ready or network offline
-        function getLocalFallback(query) {
-            const q = query.toLowerCase();
-            if (q.includes('project') || q.includes('work') || q.includes('built')) {
-                return "Gerald's featured projects include:\n1. **Talaan: Academic Registrar Suite** (MVC system in PHP/MySQL with transcript security)\n2. **Student Data Administration** (Relational data management and automated CSV export pipeline)\n3. **e-Services Resident Clearance Portal** (Queue triage and document validation platform)\n4. **QuestForge Platform** (Gamified task state engine in OOP JavaScript).";
-            }
-            if (q.includes('talaan')) {
-                return "**Talaan: Academic Registrar Suite** is an enterprise records engine built with PHP 8, MySQL, and Tailwind CSS. It features multi-role security (Registrar, Dean, Student), automated transcript verification, and sub-30ms search queries on indexed tables.";
-            }
-            if (q.includes('skill') || q.includes('stack') || q.includes('tech') || q.includes('language')) {
-                return "Gerald's core tech stack covers:\n- **Languages**: PHP 8, JavaScript (ES6+), TypeScript, Java (OOP), Python\n- **Backend**: MySQL, Node.js, REST APIs\n- **Frontend**: React, Tailwind CSS, HTML5/CSS3\n- **Tools**: Git, GitHub, Linux shell environments.";
-            }
-            if (q.includes('contact') || q.includes('email') || q.includes('hire') || q.includes('reach')) {
-                return "You can reach Gerald directly via email at **matthewremegio3@gmail.com**. He is based in the Ilocos Region, Philippines and available for worldwide remote opportunities!";
-            }
-            if (q.includes('education') || q.includes('study') || q.includes('college')) {
-                return "Gerald has an intensive academic background in Information Technology, focusing on software architecture, relational database normalization, and full-stack web applications.";
-            }
-            return "Gerald Matthew is a Full-Stack Developer specializing in reliable backend systems (PHP/MySQL), REST APIs, and clean modern interfaces. How can I assist you with his background or projects?";
-        }
-
-        async function handleUserMessage(userText) {
-            chatInput.value = '';
-            appendMessage('user', userText);
-
-            chatHistory.push({ role: 'user', parts: [{ text: userText }] });
-
-            isGenerating = true;
-            chatSubmitBtn.disabled = true;
-            showTypingIndicator();
-
-            try {
-                const apiKey = "";
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-                const payload = {
-                    contents: chatHistory,
-                    systemInstruction: {
-                        parts: [{ text: systemPrompt }]
-                    }
-                };
-
-                const response = await fetch(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                if (!response.ok) {
-                    throw new Error(`API status ${response.status}`);
-                }
-
-                const data = await response.json();
-                const aiReply = data.candidates?.[0]?.content?.parts?.[0]?.text;
-
-                removeTypingIndicator();
-
-                if (aiReply) {
-                    appendMessage('bot', aiReply);
-                    chatHistory.push({ role: 'model', parts: [{ text: aiReply }] });
-                } else {
-                    const fallback = getLocalFallback(userText);
-                    appendMessage('bot', fallback);
-                }
-            } catch (err) {
-                removeTypingIndicator();
-                // Graceful fallback to rich local knowledge base
-                const fallback = getLocalFallback(userText);
-                appendMessage('bot', fallback);
-            } finally {
-                isGenerating = false;
-                chatSubmitBtn.disabled = false;
-                chatInput.focus();
-            }
-        }
     </script>
 </body>
 </html>
