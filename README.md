@@ -1,4 +1,4 @@
-## Hi there 👋
+## Hello!
 
 I'm **Gerald Matthew F. Remegio**, an Information Technology student and software developer building full-stack web applications and responsive interfaces.
 
